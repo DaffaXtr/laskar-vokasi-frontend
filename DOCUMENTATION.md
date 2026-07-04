@@ -1,6 +1,6 @@
 # Dokumentasi Struktur Proyek Frontend SIMO (Laskar Vokasi)
 
-Dokumen ini menjelaskan spesifikasi teknologi, cara melakukan penyiapan lokal (setup), dan penjelasan struktur direktori untuk frontend aplikasi **SIMO (Sistem Manajemen Ospek Fakultas Laskar Vokasi)**.
+Dokumen ini menjelaskan spesifikasi teknologi, langkah-langkah setup dari awal (`git clone`), serta penjelasan mendalam mengenai struktur direktori untuk frontend aplikasi **SIMO (Sistem Manajemen Ospek Fakultas Laskar Vokasi)**.
 
 ---
 
@@ -23,40 +23,54 @@ Aplikasi frontend ini dibangun menggunakan teknologi modern dengan arsitektur de
 
 ## 2. Cara Setup & Menjalankan Lokal
 
-Ikuti langkah-langkah di bawah ini untuk menyiapkan dan menjalankan proyek di mesin lokal Anda:
+Ikuti langkah-langkah di bawah ini untuk mengunduh proyek dan menjalankannya di mesin lokal Anda:
 
 ### Prasyarat (Prerequisites)
-Pastikan Anda telah menginstal **Node.js (versi 18.x atau yang lebih baru)** dan **npm** di sistem Anda.
+Pastikan komputer Anda sudah terpasang:
+- **Node.js** (Versi 18.x atau yang lebih baru LTS)
+- **Git**
 
 ### Langkah-Langkah:
-1.  **Masuk ke Direktori Proyek:**
+
+1.  **Kloning Repositori (Git Clone):**
+    Buka terminal Anda (CMD, PowerShell, Git Bash, dll.) dan jalankan perintah berikut untuk mengunduh proyek:
     ```bash
-    cd d:/UNAIR/LASVOK/Lasvok-Frontend
+    git clone https://github.com/DaffaXtr/laskar-vokasi-frontend.git
     ```
 
-2.  **Instal Seluruh Dependensi:**
+2.  **Masuk ke Direktori Proyek:**
+    Pindah ke folder repositori yang telah diunduh:
+    ```bash
+    cd laskar-vokasi-frontend
+    ```
+
+3.  **Instal Seluruh Dependensi:**
+    Pasang semua paket dan modul pihak ketiga menggunakan npm:
     ```bash
     npm install
     ```
 
-3.  **Konfigurasi Environment Variables:**
-    Buat file baru bernama `.env.local` pada root folder proyek, lalu definisikan URL endpoint backend API:
+4.  **Konfigurasi Environment Variables:**
+    Buat berkas baru bernama `.env.local` pada direktori root proyek Anda, lalu arahkan URL endpoint API backend SIMO:
     ```env
     NEXT_PUBLIC_API_URL=http://localhost:8000/api
     ```
 
-4.  **Jalankan Server Development:**
+5.  **Jalankan Server Development:**
+    Mulai server pengembangan lokal dengan fitur hot-reload:
     ```bash
     npm run dev
     ```
-    Aplikasi akan berjalan secara lokal di alamat [http://localhost:3000](http://localhost:3000).
+    Buka browser Anda dan akses aplikasi di: **[http://localhost:3000](http://localhost:3000)**.
 
-5.  **Membuat Build Produksi (Kompilasi & Optimalisasi):**
+6.  **Membuat Build Produksi (Kompilasi & Optimalisasi):**
+    Untuk memeriksa tipe data dan membundel aset untuk kebutuhan hosting/produksi:
     ```bash
     npm run build
     ```
 
-6.  **Jalankan Hasil Build Produksi:**
+7.  **Jalankan Server Produksi Lokal:**
+    Setelah build sukses, jalankan hasil build produksi lokal Anda:
     ```bash
     npm run start
     ```
@@ -65,7 +79,7 @@ Pastikan Anda telah menginstal **Node.js (versi 18.x atau yang lebih baru)** dan
 
 ## 3. Penjelasan Struktur Direktori
 
-Proyek ini menerapkan **Clean Architecture** untuk memisahkan logika bisnis, manajemen state, interaksi API, animasi, dan komponen UI. Berikut adalah peta struktur folder dan berkasnya:
+Proyek ini menerapkan prinsip **Clean Architecture** demi menjaga kebersihan kode, kemudahan pengujian, serta pemisahan tanggung jawab (*separation of concerns*). Berikut adalah peta struktur folder dan berkas proyek:
 
 ```
 Lasvok-Frontend/
